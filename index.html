@@ -321,6 +321,66 @@
     </div>
   </div>-->
 
+  <!-- ═══════════════════ ULTRA PREMIUM CINEMATIC FEATURE SHOWCASE ═══════════════════ -->
+  <section class="section hg-cinematic-section" id="cinematic-showcase" aria-label="The World of WebGuruJi">
+    <div class="section-container">
+      <div class="hg-cinematic-card" id="hg-cinematic-card">
+        <div class="hg-cinematic-bg" aria-hidden="true">
+          <img id="hg-cinematic-bg-img" src="/images/cinematic-showcase.jpg" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="hg-cinematic-overlay" aria-hidden="true"></div>
+        <div class="hg-cinematic-content">
+          <span class="hg-cinematic-eyebrow">THE WORLD OF WEBGURUJI</span>
+          <h2 class="hg-cinematic-title">Ideas. Innovation. <span class="gradient-text">Infinite Possibilities.</span></h2>
+          <p class="hg-cinematic-desc">Explore a growing digital ecosystem where technology meets creativity. Discover innovative experiences, useful tools and exciting digital projects.</p>
+          <div class="hg-cinematic-actions">
+            <a href="/explore/" class="hg-cin-btn hg-cin-btn-primary">
+              <span>Explore WebGuruJi</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="/showcase.html" class="hg-cin-btn hg-cin-btn-outline">
+              <span>Discover Projects</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var card = document.getElementById('hg-cinematic-card');
+      var bgImg = document.getElementById('hg-cinematic-bg-img');
+      if (!card) return;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window) || reduceMotion) {
+        card.classList.add('is-visible');
+      } else {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { card.classList.add('is-visible'); obs.unobserve(card); }
+          });
+        }, { threshold: 0.15 });
+        obs.observe(card);
+      }
+      if (bgImg && !reduceMotion && window.innerWidth > 900) {
+        var rafId = null;
+        card.addEventListener('pointermove', function (e) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(function () {
+            var r = card.getBoundingClientRect();
+            var x = ((e.clientX - r.left) / r.width - 0.5) * -14;
+            var y = ((e.clientY - r.top) / r.height - 0.5) * -10;
+            bgImg.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(1.08)';
+          });
+        });
+        card.addEventListener('pointerleave', function () {
+          if (rafId) cancelAnimationFrame(rafId);
+          bgImg.style.transform = '';
+        });
+      }
+    })();
+  </script>
+
   <!-- ═══════════════════ WHAT IS HARSHGURUJI? ═══════════════════ -->
   <section class="section hg-about-overview" id="what-is-harshguruji">
     <div class="section-container">

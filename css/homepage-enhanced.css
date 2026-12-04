@@ -965,3 +965,203 @@
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   ULTRA PREMIUM CINEMATIC FEATURE SHOWCASE
+   ========================================================================== */
+.hg-cinematic-section {
+  padding: 2.75rem 0;
+  position: relative;
+}
+
+.hg-cinematic-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  padding: 3rem 3.25rem;
+  background: #060914;
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  box-shadow: 0 26px 64px -16px rgba(0, 0, 0, 0.72), 0 0 48px rgba(56, 189, 248, 0.14);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.hg-cinematic-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hg-cinematic-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 32px 76px -14px rgba(0, 0, 0, 0.8), 0 0 60px rgba(139, 92, 246, 0.22);
+}
+
+.hg-cinematic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(34, 211, 238, 0.6), rgba(99, 102, 241, 0.5), rgba(168, 85, 247, 0.55), rgba(34, 211, 238, 0.25));
+  background-size: 220% 220%;
+  animation: hgCinBorder 8s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes hgCinBorder {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hg-cinematic-bg {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hg-cinematic-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hg-cinematic-card:hover .hg-cinematic-bg img {
+  transform: scale(1.08);
+}
+
+.hg-cinematic-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(95deg, rgba(6, 9, 20, 0.94) 0%, rgba(6, 9, 20, 0.78) 48%, rgba(15, 23, 42, 0.38) 100%),
+    radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.22), transparent 55%);
+  pointer-events: none;
+}
+
+.hg-cinematic-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  text-align: left;
+}
+
+.hg-cinematic-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  backdrop-filter: blur(8px);
+  margin-bottom: 1rem;
+}
+
+.hg-cinematic-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 0.9rem;
+}
+
+.hg-cinematic-desc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0 0 1.75rem;
+}
+
+.hg-cinematic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hg-cin-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.hg-cin-btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.32);
+}
+
+.hg-cin-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(99, 102, 241, 0.48);
+  color: #ffffff;
+}
+
+.hg-cin-btn-outline {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.hg-cin-btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  background: rgba(30, 41, 59, 0.85);
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .hg-cinematic-card {
+    padding: 2rem 1.5rem;
+    min-height: 300px;
+  }
+  .hg-cinematic-overlay {
+    background: linear-gradient(180deg, rgba(6, 9, 20, 0.88) 0%, rgba(6, 9, 20, 0.72) 60%, rgba(15, 23, 42, 0.58) 100%);
+  }
+  .hg-cinematic-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-cinematic-card,
+  .hg-cinematic-card::before,
+  .hg-cinematic-bg img,
+  .hg-cin-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
