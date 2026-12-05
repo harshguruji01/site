@@ -231,6 +231,7 @@ Disallow: /reset-password.html
 # ── Google Images Crawler ─────────────────────────────────────────────────
 User-agent: Googlebot-Image
 Allow: /
+Allow: /harshpatel.png
 Allow: /harshguruji-og-image.webp
 Allow: /logo.png
 Allow: /logo-512.png
