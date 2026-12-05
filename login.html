@@ -179,14 +179,41 @@
   <script type="module">
     import { signIn, signInWithGoogle, getSession, signInWithPhone, verifyPhoneOtp, sendLoginVerificationCode, verifyLoginCode } from './js/auth.js';
 
+    function isSafeReturnUrl(urlStr) {
+      if (!urlStr) return false;
+      try {
+        const u = new URL(urlStr, window.location.origin);
+        const h = u.hostname.toLowerCase();
+        const isAllowedHost = (h === 'webguruji.online' || h.endsWith('.webguruji.online') || h === 'localhost' || h === '127.0.0.1');
+        if (!isAllowedHost) return false;
+        if (h === 'login.webguruji.online' || u.pathname.includes('/login') || u.pathname.includes('/signup')) return false;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function getAuthRedirectTarget() {
       try {
         const params = new URLSearchParams(window.location.search);
-        let target = params.get('redirect') || params.get('return_to') || sessionStorage.getItem('hg_auth_redirect') || '';
-        if (target) {
-          try { target = decodeURIComponent(target); } catch(e){}
+        let target = params.get('redirect') || params.get('return_to') || params.get('next') || params.get('returnUrl') || '';
+        if (target) { try { target = decodeURIComponent(target); } catch(e){} }
+        if (!isSafeReturnUrl(target)) { target = ''; }
+        if (!target) {
+          const cookieMatch = document.cookie.match(/(?:^|;\s*)hg_auth_redirect=([^;]+)/);
+          if (cookieMatch) {
+            const cVal = decodeURIComponent(cookieMatch[1]);
+            if (isSafeReturnUrl(cVal)) target = cVal;
+          }
         }
-        if (!target || target === 'login.html' || target.includes('login.html') || target.includes('signup.html')) {
+        if (!target) {
+          const ss = sessionStorage.getItem('hg_auth_redirect') || '';
+          if (isSafeReturnUrl(ss)) target = ss;
+        }
+        if (!target && document.referrer && isSafeReturnUrl(document.referrer)) {
+          target = document.referrer;
+        }
+        if (!target) {
           target = 'dashboard.html';
         }
         return target;
