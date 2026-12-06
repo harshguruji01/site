@@ -6,6 +6,7 @@
 
 User-agent: *
 Allow: /
+Allow: /app-ads.txt
 
 # ── Primary Public Portals & Hubs ─────────────────────────────────────────
 Allow: /index.html
