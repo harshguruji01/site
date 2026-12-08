@@ -268,13 +268,26 @@ User-agent: DotBot
 Crawl-delay: 10
 
 # ── Official Sitemaps for Google Search Console ───────────────────────────
-Sitemap: https://webguruji.online/sitemap.xml
 Sitemap: https://webguruji.online/sitemap_index.xml
+Sitemap: https://webguruji.online/sitemap.xml
+Sitemap: https://webguruji.online/sitemap-images.xml
 Sitemap: https://webguruji.online/sitemap_ai.xml
 Sitemap: https://webguruji.online/sitemap_store.xml
 Sitemap: https://webguruji.online/sitemap_books.xml
 Sitemap: https://webguruji.online/sitemap_chat.xml
 Sitemap: https://ai.webguruji.online/sitemap.xml
-Sitemap: https://store.webguruji.online/sitemap.xml
+Sitemap: https://ai417.webguruji.online/sitemap.xml
 Sitemap: https://books.webguruji.online/sitemap.xml
 Sitemap: https://chat.webguruji.online/sitemap.xml
+Sitemap: https://donate.webguruji.online/sitemap.xml
+Sitemap: https://login.webguruji.online/sitemap.xml
+Sitemap: https://music.webguruji.online/sitemap.xml
+Sitemap: https://news.webguruji.online/sitemap.xml
+Sitemap: https://pagelist.webguruji.online/sitemap.xml
+Sitemap: https://payment.webguruji.online/sitemap.xml
+Sitemap: https://prediction.webguruji.online/sitemap.xml
+Sitemap: https://search.webguruji.online/sitemap.xml
+Sitemap: https://store.webguruji.online/sitemap.xml
+Sitemap: https://study.webguruji.online/sitemap.xml
+Sitemap: https://syntax.webguruji.online/sitemap.xml
+Sitemap: https://prime.yt.webguruji.online/sitemap.xml
