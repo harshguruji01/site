@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">HarshGuruJi</string>
+    <string name="google_client_id" translatable="false">546060150405-nd2gsollni7m9337ul45lct1bg1a3lpt.apps.googleusercontent.com</string>
 </resources>
