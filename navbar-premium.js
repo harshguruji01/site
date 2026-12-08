@@ -324,13 +324,6 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </button>
           </div>
-
-<!-- Mobile Hamburger Drawer Trigger -->
-          <button type="button" class="hg-hamburger" id="hg-hamburger" aria-label="Open Navigation Menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
         </div>
 
       </div>
